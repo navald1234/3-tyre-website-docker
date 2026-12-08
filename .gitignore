@@ -1,0 +1,136 @@
+
+# ==============================
+# Environment Variables / Secrets
+# ==============================
+.env
+.env.*
+!.env.example
+!.env.template
+
+# ==============================
+# Python
+# ==============================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+venv/
+.venv/
+env/
+ENV/
+pip-wheel-metadata/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ==============================
+# Logs
+# ==============================
+*.log
+logs/
+
+# ==============================
+# Node.js (if added later)
+# ==============================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+package-lock.json.tmp
+
+# ==============================
+# Database
+# ==============================
+*.sqlite
+*.sqlite3
+*.db
+
+# ==============================
+# Docker
+# ==============================
+.docker/
+
+# ==============================
+# IDE
+# ==============================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ==============================
+# Windows / OS
+# ==============================
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# ==============================
+# Temporary files
+# ==============================
+*.tmp
+*.bak
+*.orig
+```
+
+**Important:** Keep `Dockerfile`, `docker-entrypoint.sh`, `requirements.txt`, `create_table.sql`, `config.js`, and `config.template.js` in Git. They are required project files.
+
+## 2. Important: Remove sensitive files from Git tracking
+
+Your `backend/.env` and `database/.env` are already tracked by Git. Adding `.gitignore` alone will not untrack them.
+
+Run these commands in VS Code terminal:
+
+```cmd
+git rm --cached backend/.env
+git rm --cached database/.env
+```
+
+This removes them from Git tracking but keeps the files on your computer.
+
+## 3. Create example environment files
+
+Create:
+
+`backend/.env.example`
+
+`database/.env.example`
+
+Put placeholder values in them, not real passwords.
+
+For example:
+
+```env
+DB_HOST=database
+DB_USER=your_username
+DB_PASSWORD=your_password
+DB_NAME=your_database
+```
+
+Adjust the variable names to match your actual application.
+
+## 4. Check Git status
+
+Run:
+
+```cmd
+git status
+```
+
+Then verify:
+
+```cmd
+git check-ignore backend/.env
+git check-ignore database/.env
+```
+
+Both should show that the files are ignored.
+
+## 5. Before pushing
+
+<badge color="warning">Important</badge> Your Git status also shows that you deleted the original Docker Compose and monitoring files.
+
+Do not commit those deletions unless you intentionally want them removed from your GitHub copy.
+
+**Send me the output of `git status` after completing these steps.** I'll guide you through safely committing and pushing your project to your own GitHub account.
